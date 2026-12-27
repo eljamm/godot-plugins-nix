@@ -1,19 +1,19 @@
 {
   lib,
-  callPackage,
+  default,
   ...
 }:
 
 let
-  plugin-matrix = callPackage ./plugin-matrix.nix { };
+  plugin-matrix = default.import ./plugin-matrix.nix { };
   activeSpecs = lib.filterAttrs (_: spec: !spec.broken) plugin-matrix.specs;
 
   tests = {
-    layout = callPackage ./layout-tests.nix {
+    layout = default.import ./layout-tests.nix {
       specs = activeSpecs;
     };
 
-    runtime = callPackage ./runtime-tests.nix {
+    runtime = default.import ./runtime-tests.nix {
       specs = activeSpecs;
 
       inherit (plugin-matrix)
@@ -25,11 +25,11 @@ let
 in
 
 {
-  install-plugins-e2e = callPackage ./install-test.nix {
+  install-plugins-e2e = default.import ./install-test.nix {
     specs = activeSpecs;
   };
 
-  plugin-tests-report = callPackage ./report.nix {
+  plugin-tests-report = default.import ./report.nix {
     specs = plugin-matrix.specs;
 
     inherit (tests.runtime)

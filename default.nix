@@ -14,9 +14,12 @@
   lib ? import "${inputs.nixpkgs}/lib",
 }:
 let
-  default = lib.makeScope pkgs.newScope (self: {
+  devLib = import ./dev/lib.nix { inherit lib; };
+
+  default = devLib.customScope pkgs.newScope (self: {
     inherit
       lib
+      devLib
       pkgs
       flake
       flakeSelf
@@ -25,23 +28,23 @@ let
       default # recurse scope
       ;
 
-    formatter = self.callPackage ./dev/formatter.nix { };
-    shells = self.callPackage ./dev/shells.nix { };
+    formatter = self.import ./dev/formatter.nix { };
+    shells = self.import ./dev/shells.nix { };
 
-    plugins = self.callPackage ./plugins { };
-    scripts = self.callPackage ./scripts { };
-    tests = self.callPackage ./tests { };
+    plugins = self.import ./plugins { };
+    scripts = self.import ./scripts { };
+    tests = self.import ./tests { };
 
     devPkgs = {
-      pluginCompat = self.callPackage ./dev/plugin-compatibility.nix { };
+      pluginCompat = self.import ./dev/plugin-compatibility.nix { };
     };
 
     overlays.default = final: prev: self.devPkgs;
   });
 
-  flake = default.callPackage ./dev/flake { };
+  flake = default.import ./dev/flake { };
 
   # return final scope, with computed and non-recursive attributes
-  finalScope = default.packages default;
+  finalScope = default.fix default;
 in
 finalScope
