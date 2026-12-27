@@ -9,12 +9,18 @@
 }:
 
 let
-  plugin-derivations = lib.attrValues (lib.filterAttrs (_: lib.isDerivation) plugins);
-  plugin-map = lib.concatMapStringsSep "\n  " (p: "['${p.pname}']='${p}'") plugin-derivations;
+  plugin-derivations = lib.filterAttrs (_: lib.isDerivation) plugins;
 
-  available-plugins = lib.concatMapStringsSep "\n" (
-    p: "  - ${p.pname} (${p.version or "unknown"})"
-  ) plugin-derivations;
+  plugin-map = lib.concatStringsSep "\n  " (
+    lib.mapAttrsToList (name: p: "['${name}']='${p}'") plugin-derivations
+  );
+  plugin-dir-map = lib.concatStringsSep "\n  " (
+    lib.mapAttrsToList (name: p: "['${name}']='${p.pname}'") plugin-derivations
+  );
+
+  available-plugins = lib.concatStringsSep "\n" (
+    lib.mapAttrsToList (name: p: "  - ${name} (${p.version or "unknown"})") plugin-derivations
+  );
 in
 
 writeShellApplication {
@@ -52,6 +58,10 @@ writeShellApplication {
       ${plugin-map}
     )
 
+    declare -A PLUGIN_DIRS=(
+      ${plugin-dir-map}
+    )
+
     for name in "$@"; do
       if [[ ! -v "PLUGINS[$name]" ]]; then
         echo "install-plugins: unknown plugin '$name'" >&2
@@ -60,7 +70,7 @@ writeShellApplication {
         exit 1
       fi
       rsync --archive --copy-links --chmod=D755,F644 \
-        "''${PLUGINS[$name]}/" "$ADDONS_DIR/$name"
+        "''${PLUGINS[$name]}/" "$ADDONS_DIR/''${PLUGIN_DIRS[$name]}"
     done
   '';
 }
