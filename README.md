@@ -28,8 +28,8 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 <details>
 <summary><strong>godot-git-plugin</strong> - Git implementation of the VCS interface in Godot</summary>
 
-- **Version**: `3.2.1`
-- **Supported Godot versions**: `4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8`
+- **Version**: `3.3.0`
+- **Supported Godot versions**: `4.3, 4.4, 4.5, 4.6, 4.7, 4.8`
 - **Homepage**: https://github.com/godotengine/godot-git-plugin
 - **Nix**: [plugins/go/godot-git-plugin/package.nix](plugins/go/godot-git-plugin/package.nix)
 
