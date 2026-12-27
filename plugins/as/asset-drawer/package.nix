@@ -28,4 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ eljamm ];
   };
+
+  passthru = {
+    godotVersions = [
+      "4.2"
+    ];
+  };
 })

@@ -18,7 +18,7 @@ let
     formatter = default.formatter.package;
 
     devShells = default.shells;
-    packages = flattenFlakeAttrs (default.devPkgs // default.scripts);
+    packages = flattenFlakeAttrs (default.devPkgs // default.plugins // default.scripts);
 
     checks = flake.perSystem.packages;
 

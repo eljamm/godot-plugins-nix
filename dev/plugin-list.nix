@@ -22,6 +22,7 @@ let
       <summary>${summary}</summary>
 
       - **Version**: `${p.version or "unknown"}`
+      - **Supported Godot versions**: `${lib.concatStringsSep ", " (p.godotVersions or [ ])}`
       - **Homepage**: ${p.meta.homepage or "unknown"}
       - **Nix**: [${path}](${path})
 

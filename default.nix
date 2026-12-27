@@ -28,10 +28,12 @@ let
     formatter = self.callPackage ./dev/formatter.nix { };
     shells = self.callPackage ./dev/shells.nix { };
 
-    devPkgs = self.callPackage ./plugins { };
-    plugins = self.devPkgs;
-
+    plugins = self.callPackage ./plugins { };
     scripts = self.callPackage ./scripts { };
+
+    devPkgs = {
+      pluginCompat = self.callPackage ./dev/plugin-compatibility.nix { };
+    };
 
     overlays.default = final: prev: self.devPkgs;
   });

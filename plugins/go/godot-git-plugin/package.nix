@@ -56,4 +56,17 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ eljamm ];
   };
+
+  passthru = {
+    # derived from `compatibility_minimum` in git_plugin.gdextension
+    godotVersions = [
+      "4.2"
+      "4.3"
+      "4.4"
+      "4.5"
+      "4.6"
+      "4.7"
+      "4.8"
+    ];
+  };
 })
