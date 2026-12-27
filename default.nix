@@ -47,4 +47,4 @@ let
   # return final scope, with computed and non-recursive attributes
   finalScope = default.fix default;
 in
-finalScope
+finalScope // default.plugins
