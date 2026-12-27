@@ -1,21 +1,20 @@
 {
   lib,
-  pkgs,
   default,
   ...
 }:
 
 let
+  inherit (default)
+    devLib
+    ;
+
+  inherit (devLib)
+    godotForVersion
+    versionSuffix
+    ;
+
   plugins = lib.filterAttrs (_: lib.isDerivation) default.plugins;
-
-  versionSuffix = version: lib.replaceStrings [ "." ] [ "_" ] version;
-
-  godotForVersion =
-    version:
-    let
-      attr = "godot_${versionSuffix version}";
-    in
-    pkgs.${attr} or null;
 
   specFor =
     name: plugin:

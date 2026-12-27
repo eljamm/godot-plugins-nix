@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   ...
 }:
 
@@ -55,6 +56,15 @@ lib.fix (devLib:
       };
     in
     self;
+
+  versionSuffix = version: lib.replaceStrings [ "." ] [ "_" ] version;
+
+  godotForVersion =
+    version:
+    let
+      attr = "godot_${devLib.versionSuffix version}";
+    in
+    pkgs.${attr} or null;
 }
 
 )

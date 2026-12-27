@@ -14,7 +14,7 @@
   lib ? import "${inputs.nixpkgs}/lib",
 }:
 let
-  devLib = import ./dev/lib.nix { inherit lib; };
+  devLib = import ./dev/lib.nix { inherit lib pkgs; };
 
   default = devLib.customScope pkgs.newScope (self: {
     inherit
