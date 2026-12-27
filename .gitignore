@@ -4,3 +4,6 @@ result*
 # https://github.com/nix-community/nix-direnv
 .direnv*
 .envrc
+
+# https://github.com/numtide/treefmt-nix
+treefmt.toml
