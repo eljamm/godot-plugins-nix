@@ -32,6 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     godotVersions = [
       "4.2"
+      "4.3"
+      "4.4"
+      "4.5"
     ];
   };
 })

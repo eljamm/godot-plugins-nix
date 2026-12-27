@@ -19,7 +19,7 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 <summary><strong>asset-drawer</strong> - Converts the File dock to an Asset Drawer at the bottom of the editor</summary>
 
 - **Version**: `0-unstable-2024-09-20`
-- **Supported Godot versions**: `4.2`
+- **Supported Godot versions**: `4.2, 4.3, 4.4, 4.5`
 - **Homepage**: https://github.com/newjoker6/Asset-Drawer
 - **Nix**: [plugins/as/asset-drawer/package.nix](plugins/as/asset-drawer/package.nix)
 
