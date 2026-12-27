@@ -44,6 +44,16 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 - **Nix**: [plugins/go/godot-git-plugin/package.nix](plugins/go/godot-git-plugin/package.nix)
 
 </details>
+
+<details>
+<summary><strong>gut</strong> - Unit testing framework for Godot</summary>
+
+- **Version**: `9.7.1`
+- **Supported Godot versions**: `4.7`
+- **Homepage**: https://github.com/bitwes/Gut
+- **Nix**: [plugins/gu/gut/package.nix](plugins/gu/gut/package.nix)
+
+</details>
 <!-- END mdsh -->
 
 # Coding Policy
