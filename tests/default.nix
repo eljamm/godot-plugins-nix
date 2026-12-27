@@ -21,6 +21,11 @@ let
         versionSuffix
         ;
     };
+
+    passthru = lib.concatMapAttrs (
+      name: plugin:
+      lib.mapAttrs' (testName: lib.nameValuePair "${name}-${testName}") (plugin.tests or { })
+    ) default.plugins;
   };
 in
 
@@ -39,3 +44,4 @@ in
 }
 // tests.layout
 // tests.runtime.checks
+// tests.passthru
