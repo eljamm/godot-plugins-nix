@@ -26,6 +26,16 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 </details>
 
 <details>
+<summary><strong>godoban</strong> - Advanced task manager for project task tracking</summary>
+
+- **Version**: `1.6.0`
+- **Supported Godot versions**: `4.7, 4.8`
+- **Homepage**: https://github.com/Jael-G/Godoban
+- **Nix**: [plugins/go/godoban/package.nix](plugins/go/godoban/package.nix)
+
+</details>
+
+<details>
 <summary><strong>godot-git-plugin</strong> - Git implementation of the VCS interface in Godot</summary>
 
 - **Version**: `3.3.0`

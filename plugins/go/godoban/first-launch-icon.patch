@@ -1,0 +1,12 @@
+diff --git a/addons/godoban/godoban_plugin.gd b/addons/godoban/godoban_plugin.gd
+--- a/addons/godoban/godoban_plugin.gd
++++ b/addons/godoban/godoban_plugin.gd
+@@ -32,6 +32,8 @@
+ 	return "Godoban"
+ 
+ func _get_plugin_icon() -> Texture2D:
++	if not ResourceLoader.exists("res://addons/godoban/icon.svg"):
++		return null
+ 	return load("res://addons/godoban/icon.svg")
+ 
+ func _apply_changes() -> void:
