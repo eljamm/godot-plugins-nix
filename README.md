@@ -35,3 +35,9 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 
 </details>
 <!-- END mdsh -->
+
+# Coding Policy
+
+Contributions follow the [Responsible AI Guide](https://responsibleai.guide/ai-assisted-coding-guide/).
+
+Humans remain accountable for review, tests, and disclosure (by use of the `Assisted-by:` trailer).
