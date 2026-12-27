@@ -54,6 +54,16 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 - **Nix**: [plugins/gu/gut/package.nix](plugins/gu/gut/package.nix)
 
 </details>
+
+<details>
+<summary><strong>log-gd</strong> - Pretty-printing debug logger for GDScript</summary>
+
+- **Version**: `0.3.1`
+- **Supported Godot versions**: `4.8`
+- **Homepage**: https://github.com/russmatney/log.gd
+- **Nix**: [plugins/lo/log-gd/package.nix](plugins/lo/log-gd/package.nix)
+
+</details>
 <!-- END mdsh -->
 
 # Coding Policy

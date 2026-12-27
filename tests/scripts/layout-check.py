@@ -29,12 +29,29 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
+def indent_multiline_quoted_values(text: str) -> str:
+    """Indent continuation lines inside double-quoted values for configparser."""
+    lines = []
+    in_quote = False
+    for line in text.splitlines():
+        lines.append("    " + line if in_quote else line)
+        escaped = False
+        for char in line:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_quote = not in_quote
+    return "\n".join(lines) + "\n"
+
+
 def read_config(path: Path) -> configparser.ConfigParser:
     config = configparser.ConfigParser(interpolation=None, strict=False)
     config.optionxform = lambda optionstr: optionstr  # disable lowercase conversion
     try:
-        with path.open(encoding="utf-8") as file:
-            config.read_file(file)
+        text = path.read_text(encoding="utf-8")
+        config.read_string(indent_multiline_quoted_values(text), source=str(path))
     except (OSError, configparser.Error) as error:
         fail(f"could not parse {path.name}: {error}")
     return config

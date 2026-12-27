@@ -1,0 +1,11 @@
+diff --git a/addons/log/plugin.gd b/addons/log/plugin.gd
+--- a/addons/log/plugin.gd
++++ b/addons/log/plugin.gd
+@@ -29,6 +29,7 @@
+ 
+ func _exit_tree() -> void:
+ 	remove_control_from_container(CONTAINER_TOOLBAR, override_log_level_option_button)
++	override_log_level_option_button.free()
+ 
+ 
+ func on_settings_changed() -> void:
