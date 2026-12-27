@@ -37,16 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
       addons/godot-git-plugin/* \
       $out
 
-    cat > $out/plugin.cfg <<EOF
-    [plugin]
-
-    name="Godot Git Plugin"
-    description="This plugin lets you interact with Git without leaving the Godot editor. More information can be found at https://github.com/godotengine/godot-git-plugin/wiki"
-    author="twaritwaikar"
-    version="v${finalAttrs.version}"
-    script="godot-git-plugin.gd"
-    EOF
-
     runHook postInstall
   '';
 
@@ -68,5 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
       "4.7"
       "4.8"
     ];
+    godotTestCheck = ./tests/check.gd;
   };
 })

@@ -1,0 +1,7 @@
+config_version=5
+
+[application]
+config/name="Godot plugin test"
+
+[editor_plugins]
+enabled=PackedStringArray(@ENABLED_PLUGINS@)

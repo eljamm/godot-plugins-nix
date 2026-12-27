@@ -30,6 +30,7 @@ let
 
     plugins = self.callPackage ./plugins { };
     scripts = self.callPackage ./scripts { };
+    tests = self.callPackage ./tests { };
 
     devPkgs = {
       pluginCompat = self.callPackage ./dev/plugin-compatibility.nix { };
