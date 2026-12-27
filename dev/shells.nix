@@ -13,6 +13,7 @@
     packages = with pkgs; [
       formatter.package
       gitMinimal
+      mdsh
     ];
 
     shellHook = # bash
