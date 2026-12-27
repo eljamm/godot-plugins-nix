@@ -31,6 +31,8 @@ let
     devPkgs = self.callPackage ./plugins { };
     plugins = self.devPkgs;
 
+    scripts = self.callPackage ./scripts { };
+
     overlays.default = final: prev: self.devPkgs;
   });
 
