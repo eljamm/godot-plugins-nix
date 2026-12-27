@@ -1,0 +1,6 @@
+## Nix ##
+result*
+
+# https://github.com/nix-community/nix-direnv
+.direnv*
+.envrc
