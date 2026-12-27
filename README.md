@@ -15,6 +15,21 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 ``` -->
 
 <!-- BEGIN mdsh -->
-- [asset-drawer](plugins/as/asset-drawer/package.nix) (0-unstable-2024-09-20)
-- [godot-git-plugin](plugins/go/godot-git-plugin/package.nix) (3.2.1)
+<details>
+<summary><strong>asset-drawer</strong> - Converts the File dock to an Asset Drawer at the bottom of the editor</summary>
+
+- **Version**: `0-unstable-2024-09-20`
+- **Homepage**: https://github.com/newjoker6/Asset-Drawer
+- **Nix**: [plugins/as/asset-drawer/package.nix](plugins/as/asset-drawer/package.nix)
+
+</details>
+
+<details>
+<summary><strong>godot-git-plugin</strong> - Git implementation of the VCS interface in Godot</summary>
+
+- **Version**: `3.2.1`
+- **Homepage**: https://github.com/godotengine/godot-git-plugin
+- **Nix**: [plugins/go/godot-git-plugin/package.nix](plugins/go/godot-git-plugin/package.nix)
+
+</details>
 <!-- END mdsh -->
