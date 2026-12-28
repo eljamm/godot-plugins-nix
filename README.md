@@ -26,6 +26,16 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 </details>
 
 <details>
+<summary><strong>gdunit4</strong> - Unit testing framework for Godot scripts and scenes</summary>
+
+- **Version**: `6.2.3`
+- **Supported Godot versions**: `4.5, 4.6, 4.7`
+- **Homepage**: https://github.com/godot-gdunit-labs/gdUnit4
+- **Nix**: [plugins/gd/gdunit4/package.nix](plugins/gd/gdunit4/package.nix)
+
+</details>
+
+<details>
 <summary><strong>godoban</strong> - Advanced task manager for project task tracking</summary>
 
 - **Version**: `1.6.0`
