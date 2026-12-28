@@ -12,6 +12,7 @@ Options:
     --godot BIN           Godot executable
     --godot-version VER   Godot version (major.minor), used for editor settings
     --checks FILE         Optional GDScript checks file
+    --allow-shutdown-leaks  Ignore leak diagnostics logged after PASS
 EOF
 }
 
@@ -34,6 +35,7 @@ pname=""
 godot=""
 godot_version=""
 checks=""
+allow_shutdown_leaks=false
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -60,6 +62,10 @@ while [[ $# -gt 0 ]]; do
         --checks)
             checks="$2"
             shift 2
+            ;;
+        --allow-shutdown-leaks)
+            allow_shutdown_leaks=true
+            shift
             ;;
         --help | -h)
             usage
@@ -133,7 +139,27 @@ check_log() {
         show_log_and_die "test harness did not report PASS ($pname, Godot $godot_version)"
     fi
 
-    if grep -Eq '(^|: )(USER )?ERROR:|SCRIPT ERROR' "$log"; then
+    # Optionally ignore only leak diagnostics logged after PASS; all other
+    # errors remain fatal.
+    local errors
+    errors="$(
+        awk -v allow_shutdown_leaks="$allow_shutdown_leaks" '
+            /__GODOT_PLUGIN_TEST_PASS__/ {
+                passed = 1
+                next
+            }
+            !/(^|: )(USER )?ERROR:|SCRIPT ERROR/ {
+                next
+            }
+            allow_shutdown_leaks == "true" && passed &&
+                /^ERROR: .*(were leaked at exit|still in use at exit)\.$/ {
+                next
+            }
+            { print }
+        ' "$log"
+    )"
+
+    if [[ -n "$errors" ]]; then
         show_log_and_die "Godot reported errors ($pname, Godot $godot_version)"
     fi
 }

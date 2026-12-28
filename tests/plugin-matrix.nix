@@ -30,6 +30,7 @@ let
         supported
         ;
       testCheck = plugin.godotTestCheck or null;
+      allowShutdownLeaks = plugin.allowShutdownLeaks or false;
       tested = supportedHasGodot.right;
       skipped = supportedHasGodot.wrong;
       broken = plugin.meta.broken or false;

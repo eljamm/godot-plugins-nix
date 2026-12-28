@@ -20,6 +20,7 @@ let
       {
         nativeBuildInputs = with pkgs; [
           coreutils
+          gawk
           gnugrep
         ];
       }
@@ -34,6 +35,7 @@ let
           --godot ${godot}/bin/godot \
           --godot-version ${godotVersion} \
           ${lib.optionalString (spec.testCheck != null) "--checks ${spec.testCheck}"} \
+          ${lib.optionalString spec.allowShutdownLeaks "--allow-shutdown-leaks"} \
           > "$out/godot.log" 2>&1
         status=$?
         set -e
