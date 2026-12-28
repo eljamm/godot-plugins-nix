@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     #   9.4.0 -> Godot 4.3.x-4.4.x
     #
     # Until we can handle multi-version plugins with Nix, this derivation will
-    # keep targeting the latest plugin version.
+    # keep targeting the latest stable plugin version.
     godotVersions = [
       "4.7"
     ];

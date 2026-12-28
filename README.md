@@ -74,6 +74,16 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 - **Nix**: [plugins/lo/log-gd/package.nix](plugins/lo/log-gd/package.nix)
 
 </details>
+
+<details>
+<summary><strong>orchestrator</strong> - Visual scripting solution for Godot</summary>
+
+- **Version**: `2.5`
+- **Supported Godot versions**: `4.7`
+- **Homepage**: https://github.com/CraterCrash/godot-orchestrator
+- **Nix**: [plugins/or/orchestrator/package.nix](plugins/or/orchestrator/package.nix)
+
+</details>
 <!-- END mdsh -->
 
 # Coding Policy
