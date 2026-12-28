@@ -1,0 +1,47 @@
+diff --git a/addons/kanban_tasks/plugin.gd b/addons/kanban_tasks/plugin.gd
+--- a/addons/kanban_tasks/plugin.gd
++++ b/addons/kanban_tasks/plugin.gd
+@@ -154,7 +154,7 @@
+ 	file_menu.queue_free()
+ 
+ 	remove_menu(help_menu)
+-	file_menu.queue_free()
++	help_menu.queue_free()
+ 
+ 	file_dialog_save.queue_free()
+ 	file_dialog_open.queue_free()
+@@ -168,6 +168,13 @@
+ 	if is_instance_valid(board_view):
+ 		board_view.queue_free()
+ 
++	var holder := get_tree().get_root().get_node_or_null(__Singletons.HOLDER_NAME)
++	if is_instance_valid(holder):
++		for child in holder.get_children():
++			if child.has_method("cleanup"):
++				child.cleanup()
++		holder.queue_free()
++
+ 
+ func _shortcut_input(event: InputEvent) -> void:
+ 	var shortcuts: __Shortcuts = __Singletons.instance_of(__Shortcuts, self)
+diff --git a/addons/kanban_tasks/view/edit_context.gd b/addons/kanban_tasks/view/edit_context.gd
+--- a/addons/kanban_tasks/view/edit_context.gd
++++ b/addons/kanban_tasks/view/edit_context.gd
+@@ -19,7 +19,7 @@
+ 		filter_changed.emit()
+ 
+ ## The undo redo for task operations.
+-var undo_redo := UndoRedo.new()
++var undo_redo: UndoRedo = UndoRedo.new()
+ 
+ ## uuid of the object that should have focus. This is used to persist focus
+ ## when updating some views.
+@@ -27,3 +27,8 @@
+ 
+ ## Settings that are not tied to the board.
+ var settings := __SettingData.new()
++
++
++func cleanup() -> void:
++	undo_redo.free()
++	undo_redo = null

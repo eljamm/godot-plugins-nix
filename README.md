@@ -96,6 +96,16 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 </details>
 
 <details>
+<summary><strong>kanban-tasks</strong> - Minimalistic kanban board addon for Godot</summary>
+
+- **Version**: `2.3.0`
+- **Supported Godot versions**: `4.8`
+- **Homepage**: https://github.com/HolonProduction/godot_kanban_tasks
+- **Nix**: [plugins/ka/kanban-tasks/package.nix](plugins/ka/kanban-tasks/package.nix)
+
+</details>
+
+<details>
 <summary><strong>log-gd</strong> - Pretty-printing debug logger for GDScript</summary>
 
 - **Version**: `0.3.1`
