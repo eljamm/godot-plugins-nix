@@ -86,6 +86,16 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 </details>
 
 <details>
+<summary><strong>hanpeki-godot-logger</strong> - Customizable logging system with transports and namespaces</summary>
+
+- **Version**: `1.0.2`
+- **Supported Godot versions**: `4.6, 4.7, 4.8`
+- **Homepage**: https://github.com/hanpeki/hanpeki-godot-logger
+- **Nix**: [plugins/ha/hanpeki-godot-logger/package.nix](plugins/ha/hanpeki-godot-logger/package.nix)
+
+</details>
+
+<details>
 <summary><strong>log-gd</strong> - Pretty-printing debug logger for GDScript</summary>
 
 - **Version**: `0.3.1`
