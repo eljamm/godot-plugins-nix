@@ -86,6 +86,16 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 </details>
 
 <details>
+<summary><strong>hanpeki-gdlogger-bridge</strong> - Hanpeki logger transport that forwards messages to GDLogger</summary>
+
+- **Version**: `0.1.0`
+- **Supported Godot versions**: `4.7, 4.8`
+- **Homepage**: https://github.com/eljamm/godot-plugins-nix
+- **Nix**: [plugins/ha/hanpeki-gdlogger-bridge/package.nix](plugins/ha/hanpeki-gdlogger-bridge/package.nix)
+
+</details>
+
+<details>
 <summary><strong>hanpeki-godot-logger</strong> - Customizable logging system with transports and namespaces</summary>
 
 - **Version**: `1.0.2`

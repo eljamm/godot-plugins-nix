@@ -1,0 +1,14 @@
+config_version=5
+
+[application]
+
+config/name="Hanpeki GDLogger Bridge test"
+run/main_scene="res://tests/bridge_test.tscn"
+
+[autoload]
+
+Log="*res://addons/gdlogger/scenes/log.tscn"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gdlogger/plugin.cfg", "res://addons/hanpeki_godot_logger/plugin.cfg", "res://addons/hanpeki_gdlogger_bridge/plugin.cfg")
