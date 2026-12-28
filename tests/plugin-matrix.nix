@@ -1,15 +1,12 @@
 {
   lib,
   default,
+  testLib,
   ...
 }:
 
 let
-  inherit (default)
-    devLib
-    ;
-
-  inherit (devLib)
+  inherit (testLib)
     godotForVersion
     versionSuffix
     ;

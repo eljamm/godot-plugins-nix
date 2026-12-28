@@ -48,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     tests = callPackage ./tests {
       plugin = finalAttrs.finalPackage;
-      editorSettings = ../../../tests/fixtures/editor_settings.tres;
     };
   };
 })
