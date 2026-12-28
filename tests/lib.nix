@@ -34,6 +34,7 @@ let
       version,
       godot ? godotForVersion version,
       plugin,
+      extraPlugins ? [ ],
       fixtures,
       testScript,
       timeout ? 60,
@@ -52,6 +53,9 @@ let
         project="$work/project"
         mkdir -p "$project/addons"
         cp -r ${plugin} "$project/addons/${plugin.pname}"
+        ${lib.concatMapStrings (extra: ''
+          cp -r ${extra} "$project/addons/${extra.pname}"
+        '') extraPlugins}
         cp -r ${fixtures}/. "$project/"
         chmod -R u+w "$project"
 
@@ -123,6 +127,7 @@ let
     {
       name,
       plugin,
+      extraPlugins ? [ ],
       fixtures,
       testScript,
       timeout ? 60,
@@ -138,6 +143,7 @@ let
           inherit
             version
             plugin
+            extraPlugins
             fixtures
             testScript
             timeout
