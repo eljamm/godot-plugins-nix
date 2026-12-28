@@ -26,6 +26,16 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 </details>
 
 <details>
+<summary><strong>gdlogger</strong> - File-based logging plugin with categories and an editor log viewer</summary>
+
+- **Version**: `2.0.0`
+- **Supported Godot versions**: `4.7, 4.8`
+- **Homepage**: https://github.com/Burloe/GDLogger
+- **Nix**: [plugins/gd/gdlogger/package.nix](plugins/gd/gdlogger/package.nix)
+
+</details>
+
+<details>
 <summary><strong>gdunit4</strong> - Unit testing framework for Godot scripts and scenes</summary>
 
 - **Version**: `6.2.3`

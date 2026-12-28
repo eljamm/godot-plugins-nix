@@ -1,0 +1,24 @@
+Fix an unused duplicate theme reference and make the remaining use of that id
+reuse the correct theme resource. The old path no longer exists, so the first
+editor load reports missing-resource errors.
+
+diff --git a/addons/gdlogger/scenes/dock/dock.tscn b/addons/gdlogger/scenes/dock/dock.tscn
+--- a/addons/gdlogger/scenes/dock/dock.tscn
++++ b/addons/gdlogger/scenes/dock/dock.tscn
+@@ -5,7 +5,6 @@
+ [ext_resource type="Theme" uid="uid://gjcp57h03j4p" path="res://addons/gdlogger/resources/theme/gdl_theme.tres" id="4_o07th"]
+ [ext_resource type="Script" uid="uid://bxe2uhpjpqub" path="res://addons/gdlogger/scripts/dock/dock.gd" id="6_0swix"]
+ [ext_resource type="Script" uid="uid://bg42rstww6k77" path="res://addons/gdlogger/scripts/dock/dock_logs.gd" id="10_kapcw"]
+-[ext_resource type="Theme" path="res://addons/gdlogger/resources/gdl_theme.tres" id="11_caao6"]
+ [ext_resource type="Script" uid="uid://dkctt8pbi4h6m" path="res://addons/gdlogger/scripts/dock/dock_settings.gd" id="19_luwxg"]
+ [ext_resource type="Texture2D" uid="uid://c74n2f1j4wew5" path="res://addons/gdlogger/resources/icons/GitHub_Invertocat_White.svg" id="21_8r8ny"]
+ [ext_resource type="Texture2D" uid="uid://dpxjo7fserq3q" path="res://addons/gdlogger/resources/icons/id_example_panel_tex.png" id="23_qrqlu"]
+@@ -1569,7 +1568,7 @@
+ [node name="LogFilePanelPopup" parent="DockTabContainer" unique_id=87534791 instance=ExtResource("24_ffv0r")]
+ unique_name_in_owner = true
+ visible = false
+-theme = ExtResource("11_caao6")
++theme = ExtResource("4_o07th")
+ 
+ [node name="LogsSettingsPanelPopup" type="PopupPanel" parent="DockTabContainer" unique_id=1420748330]
+ unique_name_in_owner = true
