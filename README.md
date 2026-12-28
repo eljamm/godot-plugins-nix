@@ -46,6 +46,16 @@ nix eval --raw --impure --file ./dev/plugin-list.nix --apply 'f: f { }'
 </details>
 
 <details>
+<summary><strong>godot-state-charts</strong> - Simple, yet powerful state charts library for Godot</summary>
+
+- **Version**: `0.22.5`
+- **Supported Godot versions**: `4.5, 4.6, 4.7, 4.8`
+- **Homepage**: https://github.com/derkork/godot-statecharts
+- **Nix**: [plugins/go/godot-state-charts/package.nix](plugins/go/godot-state-charts/package.nix)
+
+</details>
+
+<details>
 <summary><strong>gut</strong> - Unit testing framework for Godot</summary>
 
 - **Version**: `9.7.1`
